@@ -1,22 +1,22 @@
-# airbnb-revenue-occupancy-analysis
-BigQuery (SQL) ve Looker Studio kullanılarak yapılan Airbnb doluluk, gelir (ADR/RevPAR) ve operasyonel performans analizi.
-# Airbnb Doluluk ve Fiyatlandırma Analizi
+# Airbnb Occupancy and Pricing Analysis
 
-Airbnb veri seti üzerinde BigQuery (SQL) ile gerçekleştirilen veri hazırlama, temel KPI hesaplamaları ve Looker Studio görselleştirme çalışması.
+Data preparation, KPI calculations, and Looker Studio visualization performed on an Airbnb dataset using BigQuery (SQL).
 
-## Veri ve Kapsam
-* **Veri Kaynağı:** `listing` ve `calendar` tabloları `listing_id` üzerinden birleştirilerek 500 benzersiz ilanın günlük takvim verileri analiz edildi.
-* **Kullanılan Araçlar:** Google BigQuery (SQL), Looker Studio.
-* **Hesaplanan Metrikler:** Doluluk Oranı (Occupancy Rate), Ortalama Günlük Fiyat (ADR) ve Müsait Oda Başına Gelir (RevPAR).
+## Data & Scope
+* **Data Source:** Joined `listing` and `calendar` tables on `listing_id` to analyze daily calendar records across 500 unique listings.
+* **Tools:** Google BigQuery (SQL), Looker Studio.
+* **Metrics:** Occupancy Rate, Average Daily Rate (ADR), and Revenue Per Available Room (RevPAR).
 
-## Temel Sonuçlar
-* **Genel Ortalama:** Portföy genelinde doluluk oranı %70, ADR $144.8, RevPAR $96.1 olarak hesaplandı.
-* **Oda Türleri:** Entire home/apt kategorisi $100 üzeri RevPAR ile en yüksek birim geliri sağlarken, Shared room kategorisi yüksek doluluğa rağmen düşük gecelik fiyat nedeniyle ~$39 RevPAR seviyesinde kaldı.
-* **Cevap Süresi:** Mesajlara birkaç saat içinde dönüş yapan ev sahiplerinin ortalama puanı 4.68–4.70 ve doluluk oranı %68–69 bandındayken, dönüş süresi birkaç güne çıkan ilanlarda puan 4.24'e, doluluk %64'e geriledi.
+## Key Results
+* **Portfolio Average:** Overall occupancy rate reached 70%, with an ADR of $144.8 and a RevPAR of $96.1.
+* **Room Types:** Entire home/apt listings generated the highest unit revenue with a RevPAR above $100, while shared rooms remained around ~$39 RevPAR due to lower nightly rates despite high occupancy.
+* **Response Time:** Hosts responding within a few hours maintained average review scores of 4.68–4.70 and 68–69% occupancy, whereas response times of a few days or more dropped to a 4.24 score and 64% occupancy.
 
 ## Dashboard
-* **Canlı Rapor:** [Looker Studio] https://datastudio.google.com/reporting/e3cc2640-29ed-4c9a-aa12-051556bb0667
+* **Live Report:** [Looker Studio](PASTE_LOOKER_STUDIO_LINK_HERE)
 
-## Dosyalar
-* `airbnb_analysis.sql`: BigQuery view oluşturma ve analiz sorguları.
-* `dashboard.png`: Looker Studio rapor ekran görüntüsü.
+![Dashboard](dashboard.png)
+
+## Files
+* `airbnb_analysis.sql`: BigQuery view creation and analytical queries.
+* `dashboard.png`: Screenshot of the Looker Studio report.
