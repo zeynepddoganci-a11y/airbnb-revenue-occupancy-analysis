@@ -1,7 +1,7 @@
--- Airbnb Doluluk ve Fiyatlandirma Analizi
--- Proje: project-1876338e-9416-47f6-86b.Airbnb
+-- Airbnb Occupancy and Pricing Analysis
+-- Project: project-1876338e-9416-47f6-86b.Airbnb
 
--- 1. Veri birlestirme ve tip donusumu (View)
+-- 1. Data integration and type casting (View)
 CREATE OR REPLACE VIEW `project-1876338e-9416-47f6-86b.Airbnb.listing_calendar_view` AS
 SELECT
   l.id AS listing_id,
@@ -19,7 +19,7 @@ ON
   CAST(l.id AS STRING) = CAST(c.listing_id AS STRING);
 
 
--- 2. Tarih araligi ve eksik veri kontrolu
+-- 2. Date range and missing value check
 SELECT
   COUNT(*) AS toplam_satir,
   COUNT(DISTINCT listing_id) AS ilan_sayisi,
@@ -34,7 +34,7 @@ FROM
   `project-1876338e-9416-47f6-86b.Airbnb.listing_calendar_view`;
 
 
--- 3. Aylik doluluk orani ve ortalama liste fiyati
+-- 3. Monthly occupancy rate and average listed price
 SELECT
   FORMAT_DATE('%Y-%m', date) AS ay,
   COUNT(*) AS toplam_gun,
@@ -48,7 +48,7 @@ ORDER BY
   ay;
 
 
--- 4. Aylik toplam gelir ve ADR
+-- 4. Monthly total revenue and ADR
 SELECT
   FORMAT_DATE('%Y-%m', date) AS ay,
   COUNTIF(available = 'f') AS rezerve_gun,
@@ -62,7 +62,7 @@ ORDER BY
   ay;
 
 
--- 5. Musaitlik durumuna gore fiyat karsilastirmasi
+-- 5. Price comparison by availability status
 SELECT
   available,
   CASE 
@@ -79,11 +79,17 @@ GROUP BY
   available, durum;
 
 
--- 6. Oda turune gore doluluk, ADR ve RevPAR
+-- 6. Occupancy rate, ADR, and RevPAR by room type
 SELECT
   room_type AS oda_turu,
   COUNT(DISTINCT listing_id) AS ilan_sayisi,
   COUNT(*) AS toplam_gun,
   ROUND(COUNTIF(available = 'f') / COUNT(*) * 100, 2) AS doluluk_orani,
   ROUND(AVG(CASE WHEN available = 'f' THEN price_clean END), 2) AS adr,
-  ROUND((COUNTIF(available = 'f') / COUNT(*)) * AVG(CASE WHEN available = 'f' THEN price_clean END), 2) AS rev
+  ROUND((COUNTIF(available = 'f') / COUNT(*)) * AVG(CASE WHEN available = 'f' THEN price_clean END), 2) AS revpar
+FROM
+  `project-1876338e-9416-47f6-86b.Airbnb.listing_calendar_view`
+GROUP BY
+  oda_turu
+ORDER BY
+  revpar DESC;
