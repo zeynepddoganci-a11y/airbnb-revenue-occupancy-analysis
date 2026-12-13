@@ -1,7 +1,7 @@
 # Airbnb Occupancy and Pricing Analysis
 
 Data preparation, KPI calculations, and Looker Studio visualization performed on an Airbnb dataset using BigQuery (SQL).
-
+  
 ## Data & Scope
 * **Data Source:** Joined `listing` and `calendar` tables on `listing_id` to analyze daily calendar records across 500 unique listings.
 * **Tools:** Google BigQuery (SQL), Looker Studio.
